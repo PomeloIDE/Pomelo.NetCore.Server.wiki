@@ -22,3 +22,17 @@
 **介绍**
 
 该方法被Invoke时，服务端将使用Identity注销其登录状态。该方法不回调任何客户端方法。
+
+----------
+
+### TokenSignIn
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+Token | string | -
+
+**介绍**
+
+该方法被Invoke时，服务端将在数据库中搜索该Token信息，查询是否过期，若未过期则使用Identity为用户记录登录状态，同时回调客户端方法[OnLoginSucceeded](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnLoginSucceeded)。若Token已经过期，则需要回调客户端[OnTokenExpired](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenExpired)方法。登录失败回调(OnTokenSignInFailed)[https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenSignInFailed]方法。
