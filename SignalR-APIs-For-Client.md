@@ -148,3 +148,35 @@ Email | string | 用户欲使用的Email地址
 ```
 
 ----------
+
+### GetProjects
+
+
+**参数列表**
+
+无参数
+
+**介绍**
+
+该方法被Invoke时，服务端将返回当前用户的全部项目信息的json集合（以最后打开时间降序排序），形式如下：
+
+```json
+[
+    { "Project": "Polemo.NetCore.Server", "Git": "https://github.com/PolemoIDE/Polemo.NetCore.Server", "SshKey": "blablabla", "Name": "Amamiya Yuuko", "Email": "1@1234.sh" },
+    { "Project": "Polemo.NetCore.Node", "Git": "https://github.com/PolemoIDE/Polemo.NetCore.Node", "SshKey": "blablabla", "Name": "Amamiya Yuuko", "Email": "1@1234.sh" }
+]
+```
+
+----------
+
+### CreateProject
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+项目名称 | string | 项目Clone至~/中，假如项目为Polemo.NetCore.Node，该参数传递的是Polemo.NetCore.Node
+Git源 | string | HTTPS或GIT协议
+SSH Key | string | git所需要的ssh key
+Name | string | git所需要的昵称
+Email | string | git所需要的电子邮箱地址
