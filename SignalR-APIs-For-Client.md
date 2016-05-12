@@ -48,6 +48,7 @@ Token | string | -
 登录成功后，服务端将判断有无为该用户分配节点，若已分配节点，则调用Polemo.NetCore.Azure为其开机并注册Instance IP。若未分配节点则需调用Polemo.NetCore.Azure为其开通一个VM实例并注册Instance IP。
 
 完成Instance IP注册后，回调客户端方法[OnNodeDistributed](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnNodeDistributed)。
+
 ----------
 
 ### ForgotVerifyEmail
