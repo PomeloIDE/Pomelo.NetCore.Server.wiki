@@ -125,3 +125,17 @@ Email | string | 用户欲使用的Email地址
 **介绍**
 
 该方法被Invoke时，服务端将检查该用户名是否被占用，若已注册则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)返回提示信息。否则使用UserManager为其注册，并回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)返回成功提示信息。
+
+----------
+
+### GetProjectTemplates
+
+**参数列表**
+
+无参数
+
+**介绍**
+
+该方法被Invoke时，服务端将会回调客户端的[OnProjectTemplatesReceived](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnProjectTemplatesReceived)方法。
+
+----------
