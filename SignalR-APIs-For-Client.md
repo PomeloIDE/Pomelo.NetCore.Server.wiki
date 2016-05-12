@@ -140,7 +140,7 @@ Email | string | 用户欲使用的Email地址
 
 回调时传递的JSON形式应如下：
 
-```
+```json
 [
     { "Title": "ASP.Net Core Empty", "URL": "https://github.com/PolemoIDE/Polemo.NetCore.Template/archive/asp-net-core-empty.zip", "Description": "<p>HTML Here</p>" },
     { "Title": ".Net Core Console", "URL": "https://github.com/PolemoIDE/Polemo.NetCore.Template/archive/dot-net-core-console.zip", "Description": "<p>HTML Here</p>" }
