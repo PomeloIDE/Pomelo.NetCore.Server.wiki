@@ -86,3 +86,34 @@ Email | string | 用户注册时的电子邮箱地址
 **介绍**
 
 该方法被Invoke时，服务端将使用Identity校验密码是否正确，并为其重置密码。无论成功失败都回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)方法返回提示信息。
+
+----------
+
+### RegisterVerifyEmail
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+Email | string | 用户欲使用的Email地址
+
+**介绍**
+
+该方法被Invoke时，服务端将检查该邮箱是否已被注册，若已注册则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)返回提示信息。否则服务端将向该Email发送一封含有验证码的电子邮件，同时服务器端建立一个存储结构，来记录Email对应的验证码，有效期为1小时。发送完毕后，应回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)返回提示信息。
+
+----------
+
+### Register
+
+**参数列表**
+
+参数 | 类型 | 备注
+----|------|----
+Email | string | 用户欲使用的Email地址
+验证码 | string | 服务端发送的验证码
+用户名 | string | -
+密码 | string | -
+
+**介绍**
+
+该方法被Invoke时，服务端将检查该用户名是否被占用，若已注册则回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)返回提示信息。否则使用UserManager为其注册，并回调客户端[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)返回成功提示信息。
