@@ -37,6 +37,6 @@ Token | string | -
 
 **介绍**
 
-该方法被Invoke时，服务端将在数据库中搜索该Token信息，查询是否过期，若未过期则使用Identity为用户记录登录状态，同时回调客户端方法[OnLoginSucceeded](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnLoginSucceeded)。若Token已经过期，则需要回调客户端[OnTokenExpired](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenExpired)方法。登录失败回调(OnTokenSignInFailed)[https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenSignInFailed]方法。
+该方法被Invoke时，服务端将在数据库中搜索该Token信息，查询是否过期，若未过期则使用Identity为用户记录登录状态，同时回调客户端方法[OnLoginSucceeded](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnLoginSucceeded)。若Token已经过期，则需要回调客户端[OnTokenExpired](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenExpired)方法。登录失败回调[OnTokenSignInFailed](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenSignInFailed)方法。
 
 为了避免穷举破解，服务端需要建立一个HashTable，来记录每个IP的失败次数（Token过期不算失败），1小时内失败次数超过30次则拒绝接受来自该IP的请求。
