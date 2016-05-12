@@ -198,3 +198,9 @@ Git源 | string | HTTPS或GIT协议
 **介绍**
 
 该方法被Invoke时，服务端仅更新项目最后编辑时间。
+
+----------
+
+### * On_Disconnected事件
+
+当触发Disconnect事件时，服务端为其预留3分钟的Reconnect时间，超出3分钟若客户端没有重连，且没有其他实例连接至节点端，则调用Polemo.NetCore.Azure关闭虚拟机及删除Instance IP。
