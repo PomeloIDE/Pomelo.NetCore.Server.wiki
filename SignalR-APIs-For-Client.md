@@ -180,3 +180,7 @@ Git源 | string | HTTPS或GIT协议
 SSH Key | string | git所需要的ssh key
 Name | string | git所需要的昵称
 Email | string | git所需要的电子邮箱地址
+
+**介绍**
+
+该方法被Invoke时，服务端将写入数据库，为用户存储项目基本信息。
