@@ -13,6 +13,10 @@
 
 为了避免穷举破解，服务端需要建立一个HashTable，来记录每个IP的失败次数，1小时内失败次数超过30次则拒绝接受来自该IP的请求。
 
+登录成功后，服务端将判断有无为该用户分配节点，若已分配节点，则调用Polemo.NetCore.Azure为其开机并注册Instance IP。若未分配节点则需调用Polemo.NetCore.Azure为其开通一个VM实例并注册Instance IP。
+
+完成Instance IP注册后，回调客户端方法[OnNodeDistributed](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnNodeDistributed)。
+
 ----------
 
 ### SignOut
@@ -41,6 +45,9 @@ Token | string | -
 
 为了避免穷举破解，服务端需要建立一个HashTable，来记录每个IP的失败次数（Token过期不算失败），1小时内失败次数超过30次则拒绝接受来自该IP的请求。
 
+登录成功后，服务端将判断有无为该用户分配节点，若已分配节点，则调用Polemo.NetCore.Azure为其开机并注册Instance IP。若未分配节点则需调用Polemo.NetCore.Azure为其开通一个VM实例并注册Instance IP。
+
+完成Instance IP注册后，回调客户端方法[OnNodeDistributed](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnNodeDistributed)。
 ----------
 
 ### ForgotVerifyEmail
