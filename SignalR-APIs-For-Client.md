@@ -9,7 +9,19 @@
 
 **介绍**
 
-该方法被Invoke时，服务端将使用Identity为其登录，如果登录成功，将回调客户端的[OnLoginSucceeded](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnLoginSucceeded)方法。若失败，则回调客户端的[ShowMessage](https://github.com/PolemoIDE/Polemo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnMessage)方法反馈错误原因。
+该方法被Invoke时，服务端将使用Identity为其登录。
+
+成功返回Json：
+
+```json
+{ "IsSucceeded": true, "Token": "blablabla" }
+```
+
+失败返回Json：
+
+```json
+{ "IsSucceeded": false, "Token": null }
+```
 
 为了避免穷举破解，服务端需要建立一个HashTable，来记录每个IP的失败次数，1小时内失败次数超过30次则拒绝接受来自该IP的请求。
 
