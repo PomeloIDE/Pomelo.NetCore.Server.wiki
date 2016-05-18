@@ -14,13 +14,13 @@
 成功返回Json：
 
 ```json
-{ "IsSucceeded": true, "Token": "blablabla" }
+{ "IsSucceeded": true, "Token": "blablabla", "VMIP": "60.60.60.60" }
 ```
 
 失败返回Json：
 
 ```json
-{ "IsSucceeded": false, "Token": null }
+{ "IsSucceeded": false, "Token": null, "VMIP": null }
 ```
 
 为了避免穷举破解，服务端需要建立一个HashTable，来记录每个IP的失败次数，1小时内失败次数超过30次则拒绝接受来自该IP的请求。
