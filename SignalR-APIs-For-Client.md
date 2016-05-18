@@ -55,6 +55,19 @@ Token | string | -
 
 该方法被Invoke时，服务端将在数据库中搜索该Token信息，查询是否过期，若未过期则使用Identity为用户记录登录状态，同时回调客户端方法[OnLoginSucceeded](https://github.com/PomeloIDE/Pomelo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnLoginSucceeded)。若Token已经过期，则需要回调客户端[OnTokenExpired](https://github.com/PomeloIDE/Pomelo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenExpired)方法。登录失败回调[OnTokenSignInFailed](https://github.com/PomeloIDE/Pomelo.NetCore.Client/wiki/SignalR-APIs-For-Server/###OnTokenSignInFailed)方法。
 
+成功返回Json：
+
+```json
+{ "IsSucceeded": true, "VMIP": "60.60.60.60" }
+```
+
+失败返回Json：
+
+```json
+{ "IsSucceeded": false, "VMIP": null }
+```
+
+
 为了避免穷举破解，服务端需要建立一个HashTable，来记录每个IP的失败次数（Token过期不算失败），1小时内失败次数超过30次则拒绝接受来自该IP的请求。
 
 登录成功后，服务端将判断有无为该用户分配节点，若已分配节点，则调用Pomelo.NetCore.Azure为其开机并注册Instance IP。若未分配节点则需调用Pomelo.NetCore.Azure为其开通一个VM实例并注册Instance IP。
